@@ -1,0 +1,5 @@
+{
+  "name": "Gather",
+  "description": "Real-time group location tracker with chat and voice features.",
+  "requestFramePermissions": ["geolocation"]
+}

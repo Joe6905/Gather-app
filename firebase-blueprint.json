@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "Group": {
+      "title": "Group",
+      "description": "A location tracking group.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["adminId", "createdAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "A member of a group.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "lastUpdated": { "type": "number" },
+        "color": { "type": "string" },
+        "kicked": { "type": "boolean" },
+        "deviceId": { "type": "string" }
+      },
+      "required": ["name", "color"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in the group chat.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "color": { "type": "string" },
+        "ts": { "type": "object" },
+        "system": { "type": "boolean" },
+        "isVoice": { "type": "boolean" },
+        "audioUrl": { "type": "string" },
+        "duration": { "type": "number" },
+        "isPhoto": { "type": "boolean" },
+        "photoUrl": { "type": "string" },
+        "caption": { "type": "string" }
+      }
+    },
+    "TypingStatus": {
+      "title": "Typing Status",
+      "description": "Real-time typing indicator.",
+      "type": "object",
+      "properties": {
+        "typing": { "type": "boolean" },
+        "name": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/groups/{groupCode}": {
+      "schema": "Group",
+      "description": "Group metadata."
+    },
+    "/groups/{groupCode}/members/{memberId}": {
+      "schema": "Member",
+      "description": "Group members."
+    },
+    "/groups/{groupCode}/chat/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Group chat messages."
+    },
+    "/groups/{groupCode}/typing/{memberId}": {
+      "schema": "TypingStatus",
+      "description": "Typing indicators."
+    }
+  }
+}
